@@ -15,6 +15,9 @@ CI uses an ephemeral debug signing key: a subsequent build may require uninstall
 ## Build
 JDK 17, Gradle 8.9, Android SDK 35. Run `gradle :app:assembleDebug :app:lintDebug`.
 
+## Platform requirements
+The Chinese-market head unit must work without Google Mobile Services (GMS), Google Play Store, Google accounts, Firebase/FCM, Google Maps SDK or OEM cloud services. Use standard Android APIs, ECARX read interfaces and, for future networking, direct authenticated TLS transport over Wi-Fi or cellular. Android SDK build tooling and targetSdk do not imply runtime GMS dependencies.
+
 ## Roadmap
 After real-car verification: authenticated TLS transport to Home Assistant via Wi-Fi/4G, reconnect/availability and sleep testing. No cloud dependency. Do not add remote commands until their safety and support are verified.
 
