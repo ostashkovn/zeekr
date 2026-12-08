@@ -1,0 +1,36 @@
+name: Android diagnostic APK
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
+          log-accepted-android-sdk-licenses: 'false'
+      - name: Android SDK
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Compile and lint
+        run: gradle --no-daemon :app:assembleDebug :app:lintDebug
+      - name: Name APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk zeekr-ha-bridge-0.1.0-diagnostic.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zeekr-ha-bridge-0.1.0-diagnostic
+          path: zeekr-ha-bridge-0.1.0-diagnostic.apk
+          if-no-files-found: error
